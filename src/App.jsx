@@ -4,23 +4,25 @@ import { MoviesList } from './components/MoviesList';
 import moviesFromServer from './api/movies.json';
 
 function getPreparedMovies(movies, query) {
-  let preparedMovies = [...movies];
+  const normalizedQuery = query.trim().toLowerCase();
 
   if (query) {
-    preparedMovies = preparedMovies.filter(
-      x =>
-        x.title.toLowerCase().includes(query.toLowerCase()) ||
-        x.description.toLowerCase().includes(query.toLowerCase()),
+    const preparedMovies = movies.filter(
+      movie =>
+        movie.title.toLowerCase().includes(normalizedQuery) ||
+        movie.description.toLowerCase().includes(normalizedQuery),
     );
+
+    return preparedMovies;
   }
 
-  return preparedMovies;
+  return movies;
 }
 
 export const App = () => {
   const [query, setQuery] = useState('');
 
-  const visibleState = getPreparedMovies(moviesFromServer, query);
+  const visibleMovies = getPreparedMovies(moviesFromServer, query);
 
   return (
     <div className="page">
@@ -39,14 +41,14 @@ export const App = () => {
                 className="input"
                 placeholder="Type search word"
                 onChange={event => {
-                  setQuery(event.currentTarget.value.trim());
+                  setQuery(event.currentTarget.value);
                 }}
               />
             </div>
           </div>
         </div>
 
-        <MoviesList movies={visibleState} />
+        <MoviesList movies={visibleMovies} />
       </div>
 
       <div className="sidebar">Sidebar goes here</div>
