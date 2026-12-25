@@ -5,10 +5,11 @@ import moviesFromServer from './api/movies.json';
 
 export const App = () => {
   const [query, setQuery] = useState('');
-  const visibleMovies = [...moviesFromServer].filter(
+  const cleanedQuery = query.toLowerCase().trim();
+  const visibleMovies = moviesFromServer.filter(
     movie =>
-      movie.title.toLowerCase().includes(query.toLowerCase().trim()) ||
-      movie.description.toLowerCase().includes(query.toLowerCase().trim()),
+      movie.title.toLowerCase().includes(cleanedQuery) ||
+      movie.description.toLowerCase().includes(cleanedQuery),
   );
 
   return (
