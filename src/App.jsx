@@ -6,12 +6,12 @@ import moviesFromServer from './api/movies.json';
 export const App = () => {
   const [query, setQuery] = useState('');
 
-  let movies = [...moviesFromServer];
+  let visibleMovies = moviesFromServer;
 
   if (query.trim() !== '') {
     const normalQuery = query.trim().toLocaleLowerCase();
 
-    movies = movies.filter(movie => {
+    visibleMovies = visibleMovies.filter(movie => {
       return (
         movie.title.toLocaleLowerCase().includes(normalQuery) ||
         movie.description.toLocaleLowerCase().includes(normalQuery)
@@ -35,14 +35,14 @@ export const App = () => {
                 id="search-query"
                 className="input"
                 placeholder="Type search word"
-                onChange={e => setQuery(e.target.value)}
+                onChange={event => setQuery(event.target.value)}
                 value={query}
               />
             </div>
           </div>
         </div>
 
-        <MoviesList movies={movies} />
+        <MoviesList movies={visibleMovies} />
       </div>
 
       <div className="sidebar">Sidebar goes here</div>
